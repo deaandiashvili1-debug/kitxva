@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>კითხვის თავგადასავალი</title>
+<style>
+:root{--ink:#24334b;--muted:#68758a;--paper:#fffdf8;--purple:#7157c8;--blue:#eaf3ff;--pink:#fff0f4;--yellow:#fff7dc;--mint:#e9f8f0;--line:#e8e6ef}
+*{box-sizing:border-box}body{margin:0;background:#f6f5fb;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#6554bd,#8b73d7);color:white;padding:22px max(20px,calc((100% - 1120px)/2))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.brand{font-size:22px;font-weight:800}.brand small{display:block;font-size:12px;font-weight:500;opacity:.85}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}nav button{border:1px solid #ffffff66;background:#ffffff18;color:white;padding:9px 14px;border-radius:999px;cursor:pointer;font-weight:650}nav button.active,nav button:hover{background:white;color:#5b4aaf}
+main{max-width:1120px;margin:26px auto;padding:0 18px}.hero{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:28px;display:grid;grid-template-columns:1.5fr .8fr;gap:22px;align-items:center;box-shadow:0 8px 30px #33275c0a}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.15;margin:8px 0}.hero p{color:var(--muted);max-width:650px}.hero-art{background:linear-gradient(145deg,#fff1c8,#f3eaff);border-radius:22px;min-height:180px;display:grid;place-items:center;font-size:84px}
+.eyebrow{color:var(--purple);font-weight:800;font-size:13px;letter-spacing:.04em}.section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:28px 2px 14px}.section-head h2{margin:0;font-size:23px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.tile,.panel{background:white;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 5px 20px #33275c08}.tile{cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px #33275c12}.tile .emoji{font-size:34px}.tile h3{margin:8px 0 4px}.tile p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-block;background:#f0edff;color:#604eb5;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700;margin:3px 3px 0 0}
+.page{display:none}.page.active{display:block}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.btn{border:0;border-radius:12px;background:var(--purple);color:white;padding:10px 15px;font-weight:750;cursor:pointer}.btn.secondary{background:#eeeafd;color:#5545a7}.btn.light{background:#f1f3f7;color:#344158}.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font:inherit;border:1px solid #dcd9e8;border-radius:10px;padding:10px;background:white;color:var(--ink);max-width:100%}.story-layout{display:grid;grid-template-columns:1.3fr .7fr;gap:16px}.story-text{font-size:18px;line-height:1.9}.word{border-bottom:2px dotted var(--purple);cursor:help;font-weight:700}.wordbox{background:var(--yellow);padding:14px;border-radius:13px;margin-top:14px}.option{display:block;padding:12px;border:1px solid var(--line);border-radius:12px;margin:8px 0;cursor:pointer}.option input{margin-right:8px}.feedback{padding:12px;border-radius:12px;margin-top:12px;display:none}.good{background:var(--mint)}.try{background:var(--pink)}.canvas-wrap{background:#fff;border:1px dashed #bdb6db;border-radius:15px;padding:8px}.canvas-wrap canvas{width:100%;height:270px;touch-action:none;display:block;background:#fffdf9;border-radius:10px}.colors{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}.swatch{width:27px;height:27px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #bbb;cursor:pointer}.board-item{background:#f7f5ff;border-radius:13px;padding:13px;margin:9px 0}.footer{color:var(--muted);font-size:12px;text-align:center;padding:28px 12px}.notice{background:#eef5ff;border-left:4px solid #719bd2;padding:13px 15px;border-radius:10px;color:#43536c;font-size:14px;margin:16px 0}
+@media(max-width:760px){.hero,.story-layout{grid-template-columns:1fr}.hero-art{min-height:120px}.grid{grid-template-columns:1fr 1fr}.hero{padding:21px}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}nav button{font-size:13px;padding:8px 11px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="top"><div class="brand">📚 კითხვის თავგადასავალი<small>იკითხე • ითამაშე • შექმენი • გაუზიარე</small></div><div>მოგესალმები, მკითხველო! 🌟</div></div>
+ <nav aria-label="მთავარი ნავიგაცია">
+  <button class="active" data-page="home">მთავარი</button><button data-page="read">წავიკითხავ</button><button data-page="play">ვითამაშებ</button><button data-page="create">შევქმნი</button><button data-page="share">გავაზიარებ</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page active">
+ <div class="hero"><div><div class="eyebrow">შენი არჩევანი • შენი თავგადასავალი</div><h1>აღმოაჩინე ახალი ისტორიები!</h1><p>აირჩიე საინტერესო ამბავი, გაიცანი ახალი სიტყვები, ითამაშე და შექმენი საკუთარი პერსონაჟი. აქ შეგიძლია სცადო თავიდანაც — შეცდომა სწავლის ნაწილია.</p><div class="toolbar"><button class="btn" onclick="showPage('read')">კითხვის დაწყება</button><button class="btn secondary" onclick="showPage('create')">შექმენი პერსონაჟი</button></div></div><div class="hero-art" aria-hidden="true">🦊📖✨</div></div>
+ <div class="section-head"><h2>აირჩიე, რისი გაკეთება გინდა</h2><span class="muted">შენ წყვეტ!</span></div>
+ <div class="grid">
+  <div class="tile" onclick="showPage('read')"><div class="emoji">📖</div><h3>წავიკითხავ</h3><p>სხვადასხვა თემისა და ჟანრის ამბები.</p><span class="tag">ზღაპარი</span><span class="tag">სათავგადასავლო</span></div>
+  <div class="tile" onclick="showPage('play')"><div class="emoji">🧩</div><h3>ვითამაშებ</h3><p>უპასუხე კითხვებს, მიიღე მინიშნებები და სცადე ხელახლა.</p></div>
+  <div class="tile" onclick="showPage('create')"><div class="emoji">🎨</div><h3>შევქმნი</h3><p>დახატე და მოიფიქრე შენი პერსონაჟი.</p></div>
+  <div class="tile" onclick="showPage('share')"><div class="emoji">👫</div><h3>გავაზიარებ</h3><p>გაუზიარე ნამუშევარი მეგობრებსა და ჯგუფს.</p></div>
+  <div class="tile" onclick="showPage('read');setGenre('სათავგადასავლო')"><div class="emoji">🗺️</div><h3>თავგადასავლები</h3><p>აირჩიე ამბავი, სადაც ბევრი რამ ხდება.</p></div>
+  <div class="tile" onclick="showPage('read');setGenre('სახალისო')"><div class="emoji">😄</div><h3>სახალისო ამბები</h3><p>წაიკითხე და გაიღიმე.</p></div>
+ </div>
+ <div class="notice">საიტი შექმნილია I–VI კლასების მოსწავლეებისთვის. ტექსტების არჩევა, მარტივი განმარტებები, აუდიოწაკითხვა, ხელახლა ცდა და შემოქმედებითი აქტივობები ბავშვების განსხვავებულ ინტერესებს ითვალისწინებს.</div>
+</section>
+<section id="read" class="page">
+ <div class="section-head"><div><div class="eyebrow">წავიკითხავ</div><h2>აირჩიე შენი ამბავი</h2></div><span class="muted">თემა და ჟანრი შენ შეარჩიე</span></div>
+ <div class="toolbar"><select id="genre" onchange="renderStory()"><option>ყველა ჟანრი</option><option>ზღაპარი</option><option>სათავგადასავლო</option><option>სახალისო</option></select><select id="topic" onchange="renderStory()"><option>ყველა თემა</option><option>მეგობრობა</option><option>ბუნება</option><option>აღმოჩენა</option></select></div>
+ <div class="story-layout"><article class="panel"><span class="tag" id="storyGenre">სათავგადასავლო</span><h2 id="storyTitle">პატარა მელა და დაკარგული ბილიკი</h2><div class="story-text" id="storyText">ერთ დილას პატარა მელა ტყეში სასეირნოდ წავიდა. გზად უცნაური, ლურჯი ბუმბული იპოვა. მელამ გადაწყვიტა გაეგო, რომელ ფრინველს ეკუთვნოდა ის. ბილიკზე მეგობარი ზღარბი შეხვდა და დახმარება სთხოვა. ერთად დააკვირდნენ ხეებს, მოუსმინეს ჩიტების ხმას და ბოლოს დიდი მუხის ტოტზე ლურჯი ჩიტი შენიშნეს. ჩიტმა მადლობა გადაუხადა დაკარგული ბუმბულის პოვნისთვის. მელა მიხვდა, რომ დაკვირვება და მეგობრის დახმარება საინტერესო აღმოჩენებამდე მიიყვანს.</div><div class="toolbar"><button class="btn" onclick="speakStory()">🔊 მომასმენინე</button><button class="btn secondary" onclick="stopSpeech()">შეჩერება</button></div></article>
+ <aside><div class="panel"><h3>📚 სიტყვების კუთხე</h3><p class="muted">დააჭირე გამოკვეთილ სიტყვას ტექსტში ან ნახე განმარტებები.</p><div id="wordInfo" class="wordbox">აირჩიე სიტყვა, რომ მისი განმარტება გამოჩნდეს.</div><hr style="border:0;border-top:1px solid var(--line);margin:17px 0"><h3>💡 კითხვის მინიშნება</h3><p class="muted">კითხვისას დაფიქრდი: რა პრობლემა შეხვდა პერსონაჟს და როგორ გადაჭრა ის?</p></div></aside></div>
+</section>
+<section id="play" class="page">
+ <div class="section-head"><div><div class="eyebrow">ვითამაშებ</div><h2>შეამოწმე, როგორ გაიგე ამბავი</h2></div></div>
+ <div class="panel"><h3>რა იპოვა პატარა მელამ ტყეში?</h3><p class="muted">აირჩიე პასუხი. თუ შეგეშლება, მიიღებ მინიშნებას და ხელახლა ცდი.</p>
+ <label class="option"><input type="radio" name="answer" value="a"> წითელი ფოთოლი</label>
+ <label class="option"><input type="radio" name="answer" value="b"> ლურჯი ბუმბული</label>
+ <label class="option"><input type="radio" name="answer" value="c"> პატარა ქვა</label>
+ <div class="toolbar"><button class="btn" onclick="checkAnswer()">პასუხის შემოწმება</button><button class="btn light" onclick="resetQuiz()">თავიდან დაწყება</button></div>
+ <div id="feedback" class="feedback"></div>
+ </div>
+ <div class="notice">შეგიძლია რამდენჯერმე სცადო. მინიშნება პასუხს პირდაპირ არ გეუბნება — ის ფიქრში გეხმარება.</div>
+</section>
+<section id="create" class="page">
+ <div class="section-head"><div><div class="eyebrow">შევქმნი</div><h2>დახატე შენი პერსონაჟი</h2></div></div>
+ <div class="story-layout"><div class="panel"><div class="canvas-wrap"><canvas id="drawing" width="900" height="520" aria-label="ხატვის სივრცე"></canvas></div><div class="colors"><span>ფერი:</span><button class="swatch" style="background:#e85d75" onclick="setColor('#e85d75')"></button><button class="swatch" style="background:#5276d8" onclick="setColor('#5276d8')"></button><button class="swatch" style="background:#39a77b" onclick="setColor('#39a77b')"></button><button class="swatch" style="background:#f0b83e" onclick="setColor('#f0b83e')"></button><button class="swatch" style="background:#694bb5" onclick="setColor('#694bb5')"></button><button class="swatch" style="background:#27364d" onclick="setColor('#27364d')"></button></div><div class="toolbar"><button class="btn" onclick="clearCanvas()">გასუფთავება</button><button class="btn secondary" onclick="downloadDrawing()">ნახატის შენახვა</button></div></div>
+ <div class="panel"><h3>🌟 გააცანი შენი პერსონაჟი</h3><label>პერსონაჟის სახელი<br><input id="charName" placeholder="მაგ. ციცქნა"></label><p><label>ვინ არის?<br><select id="charType"><option>ცხოველი</option><option>ზღაპრული არსება</option><option>ადამიანი</option><option>რობოტი</option></select></label></p><p><label>რა უყვარს ან რა შეუძლია?<br><textarea id="charStory" rows="4" placeholder="ჩემს პერსონაჟს უყვარს..."></textarea></label></p><button class="btn" onclick="prepareShare()">გაზიარებისთვის მომზადება</button></div></div>
+</section>
+<section id="share" class="page">
+ <div class="section-head"><div><div class="eyebrow">გავაზიარებ</div><h2>ჩვენი პატარა შემოქმედებითი კუთხე</h2></div></div>
+ <div class="notice">სადემონსტრაციო პროტოტიპი: აქ გაზიარება მხოლოდ ამ მოწყობილობაზე, ამ გვერდის გახსნისას ჩანს. რეალურ კლასში უსაფრთხო გაზიარებისთვის საჭირო იქნება მასწავლებლის მიერ მართული ჯგუფი და დაცული სისტემა. საჯარო პროფილები და პირადი მონაცემები არ გამოიყენება.</div>
+ <div class="panel"><h3>📝 დაამატე შენი ნამუშევარი ჯგუფის დაფაზე</h3><label>ნამუშევრის სათაური<br><input id="shareTitle" placeholder="ჩემი პერსონაჟი"></label><p><label>მოკლე აღწერა<br><textarea id="shareText" rows="3" placeholder="მინდა ჩემს მეგობრებს გავუზიარო..."></textarea></label></p><button class="btn" onclick="addPost()">დაფაზე დამატება</button></div>
+ <div class="section-head"><h2>მეგობრების ნამუშევრები</h2></div><div id="board"><div class="board-item"><b>ჯგუფის იდეა</b><p>Хамбургер емес — ერთმანეთს ვუსმენთ, ვუზიარებთ იდეებს და კეთილ კომენტარებს ვწერთ.</p></div></div>
+</section>
+<div class="footer">კითხვის თავგადასავალი • კვლევისთვის განკუთვნილი ინტერაქტიული პროტოტიპი</div>
+</main>
+<script>
+const pages=[...document.querySelectorAll('.page')];
+function showPage(id){pages.forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const stories=[
+ {genre:'სათავგადასავლო',topic:'აღმოჩენა',title:'პატარა მელა და დაკარგული ბილიკი',text:'ერთ დილას პატარა მელა ტყეში სასეირნოდ წავიდა. გზად უცნაური, ლურჯი ბუმბული იპოვა. მელამ გადაწყვიტა გაეგო, რომელ ფრინველს ეკუთვნოდა ის. ბილიკზე მეგობარი ზღარბი შეხვდა და დახმარება სთხოვა. ერთად დააკვირდნენ ხეებს, მოუსმინეს ჩიტების ხმას და ბოლოს დიდი მუხის ტოტზე ლურჯი ჩიტი შენიშნეს. ჩიტმა მადლობა გადაუხადა დაკარგული ბუმბულის პოვნისთვის. მელა მიხვდა, რომ დაკვირვება და მეგობრის დახმარება საინტერესო აღმოჩენებამდე მიიყვანს.'},
+ {genre:'ზღაპარი',topic:'ბუნება',title:'ღრუბელი, რომელსაც წვიმა დაავიწყდა',text:'ერთ პატარა ღრუბელს ძალიან უნდოდა ცისარტყელის ნახვა, მაგრამ წვიმა დაავიწყდა. ქარმა ღრუბელს ტყის თავზე გადაუფრინა და აჩვენა დაღლილი ყვავილები. ღრუბელმა ნელა გამოუშვა წვიმის წვეთები. ყვავილებმა თავი ასწიეს, მზე გამოვიდა და ცაზე ფერადი ცისარტყელა გამოჩნდა.'},
+ {genre:'სახალისო',topic:'მეგობრობა',title:'კურდღლის უცნაური ქუდი',text:'კურდღელმა ბაზრობაზე უზარმაზარი ქუდი იყიდა. ქუდი ისეთი დიდი იყო, რომ ქარმა მისი ტარება თავად დაიწყო. კურდღელი მეგობარ ციყვს დაუძახა. ერთად ქუდს ფერადი ლენტებით მოართეს და პატარა ქოლგად აქციეს. მას შემდეგ წვიმიან დღეებში ტყის მეგობრები მის ქვეშ თავს აფარებდნენ.'}
+];
+let current=stories[0];
+function setGenre(g){document.getElementById('genre').value=g;renderStory();}
+function renderStory(){let g=document.getElementById('genre').value,t=document.getElementById('topic').value;current=stories.find(s=>(g==='ყველა ჟანრი'||s.genre===g)&&(t==='ყველა თემა'||s.topic===t))||stories[0];document.getElementById('storyGenre').textContent=current.genre;document.getElementById('storyTitle').textContent=current.title;const words=current.text.split(/(\s+)/);document.getElementById('storyText').innerHTML=words.map(w=>{let clean=w.replace(/[.,!?]/g,'');return ['დაკვირვება','ბუმბული','ცისარტყელა','მოართეს'].includes(clean)?`<span class="word" onclick="explain('${clean}')">${w}</span>`:w}).join('');}
+function explain(w){const d={'დაკვირვება':'ყურადღებით ყურება, მოსმენა ან შესწავლა, რათა რამე უკეთ გავიგოთ.','ბუმბული':'ფრინველის სხეულზე არსებული მსუბუქი საფარი.','ცისარტყელა':'ფერადი რკალი, რომელიც ხშირად წვიმის შემდეგ ცაზე ჩნდება.','მოართეს':'გაალამაზეს, დაამშვენეს.'};document.getElementById('wordInfo').innerHTML='<b>'+w+'</b><br>'+d[w];}
+function speakStory(){if(!('speechSynthesis'in window)){alert('ამ ბრაუზერში აუდიოწაკითხვა ხელმისაწვდომი არ არის.');return;}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(current.title+'. '+current.text);u.lang='ka-GE';speechSynthesis.speak(u);}
+function stopSpeech(){if('speechSynthesis'in window)speechSynthesis.cancel();}
+function checkAnswer(){let a=document.querySelector('input[name="answer"]:checked'),f=document.getElementById('feedback');f.style.display='block';if(!a){f.className='feedback try';f.textContent='ჯერ აირჩიე პასუხი და შემდეგ შეამოწმე.';return;}if(a.value==='b'){f.className='feedback good';f.textContent='ყოჩაღ! სწორია — მელამ ლურჯი ბუმბული იპოვა. 🌟';}else{f.className='feedback try';f.textContent='კიდევ სცადე! მინიშნება: მელამ რაღაც იპოვა, რაც ფრინველს ეკუთვნის. წაიკითხე ამბავი კიდევ ერთხელ.';}}
+function resetQuiz(){document.querySelectorAll('input[name="answer"]').forEach(x=>x.checked=false);let f=document.getElementById('feedback');f.style.display='none';}
+let color='#694bb5',canvas=document.getElementById('drawing'),ctx=canvas.getContext('2d'),drawing=false;
+ctx.fillStyle='#fffdf9';ctx.fillRect(0,0,canvas.width,canvas.height);
+function setColor(c){color=c}function pos(e){let r=canvas.getBoundingClientRect();return {x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;let p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=pos(e);ctx.strokeStyle=color;ctx.lineWidth=7;ctx.lineCap='round';ctx.lineTo(p.x,p.y);ctx.stroke()});
+canvas.addEventListener('pointerup',()=>drawing=false);canvas.addEventListener('pointercancel',()=>drawing=false);
+function clearCanvas(){ctx.fillStyle='#fffdf9';ctx.fillRect(0,0,canvas.width,canvas.height)}
+function downloadDrawing(){let a=document.createElement('a');a.download='ჩემი-პერსონაჟი.png';a.href=canvas.toDataURL('image/png');a.click()}
+function prepareShare(){document.getElementById('shareTitle').value=document.getElementById('charName').value||'ჩემი პერსონაჟი';document.getElementById('shareText').value=(document.getElementById('charType').value+'. '+document.getElementById('charStory').value).trim();showPage('share')}
+function addPost(){let title=document.getElementById('shareTitle').value.trim(),body=document.getElementById('shareText').value.trim();if(!title||!body){alert('შეავსე სათაური და მოკლე აღწერა.');return;}let item=document.createElement('div');item.className='board-item';let b=document.createElement('b');b.textContent=title;let p=document.createElement('p');p.textContent=body;item.append(b,p);document.getElementById('board').prepend(item);document.getElementById('shareTitle').value='';document.getElementById('shareText').value='';}
+renderStory();
+</script>
+</body>
+</html>
